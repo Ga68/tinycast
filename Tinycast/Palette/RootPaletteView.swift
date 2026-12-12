@@ -700,9 +700,6 @@ struct RootPaletteView: View {
                         matches: { ASCIIKeyboardLayout.matches(press.key, character: $0) })
                 else { return .ignored }
                 guard !shortcut.requiresExpanded || !isCollapsed else { return .ignored }
-                if shortcut == .copy, (hostWindow as? PalettePanel)?.hasSelectedFieldText == true {
-                    return .ignored
-                }
                 let screen = screen
                 guard screen.perform(shortcut, at: selection(in: screen)) else { return .ignored }
                 if shortcut.closesMenu, menuOpen { closeMenus() }

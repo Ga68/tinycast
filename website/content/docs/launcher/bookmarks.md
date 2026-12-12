@@ -17,8 +17,8 @@ blocks a browser’s bookmark file, the Bookmarks pane identifies the browser an
   global shortcut. Your alias and shortcut are saved across mode changes.
 
 Choose **Open Bookmark’s Browser** to open links in their source browser and see its name beside
-the bookmark. Otherwise links use the macOS default browser. **Copy Link Shortcut** chooses between
-⌘C and ⌘⌥C. Both bookmark search modes use **Search sensitivity** in Settings → General.
+the bookmark. Otherwise links use the macOS default browser. **Copy Link Shortcut** defaults to
+⌃⌘C and also offers ⇧⌘C. Both bookmark search modes use **Search sensitivity** in Settings → General.
 
 The list updates from the bookmark files on your Mac. Editing, moving, and deleting bookmarks stay
 in the browser.

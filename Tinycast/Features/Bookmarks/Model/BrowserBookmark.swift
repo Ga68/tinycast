@@ -34,15 +34,21 @@ enum BookmarkSearchMode: String, CaseIterable, Identifiable, Sendable {
 }
 
 enum BookmarkCopyShortcut: String, CaseIterable, Identifiable, Sendable {
-    case commandC, commandOptionC
+    case commandControlC, commandShiftC
 
     var id: String { rawValue }
-    var label: String { self == .commandC ? "⌘C" : "⌘⌥C" }
+
+    var label: String {
+        switch self {
+        case .commandControlC: "⌃⌘C"
+        case .commandShiftC: "⇧⌘C"
+        }
+    }
 
     func matches(_ shortcut: PaletteShortcut) -> Bool {
         switch self {
-        case .commandC: shortcut == .copy
-        case .commandOptionC: shortcut == .copyName
+        case .commandControlC: shortcut == .copyPath
+        case .commandShiftC: shortcut == .copyFile
         }
     }
 }

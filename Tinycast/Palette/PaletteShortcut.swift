@@ -8,8 +8,6 @@ enum PaletteShortcut: Equatable {
     case delete
     /// ⌃⇧X.
     case deleteAll
-    /// ⌘C, when the screen has a copyable selection.
-    case copy
     /// ⇧⌘C.
     case copyFile
     /// ⌥⌘C.
@@ -68,7 +66,7 @@ enum PaletteShortcut: Equatable {
         if command, matches("c") {
             if shift { return .copyFile }
             if option { return .copyName }
-            return control ? .copyPath : .copy
+            return control ? .copyPath : nil
         }
         if command, shift, matches("v") { return .pasteFile }
         if command, shift, matches("t") { return .copyText }
@@ -93,7 +91,7 @@ enum PaletteShortcut: Equatable {
     /// The compact bar shows no selection, so a chord aimed at a row waits for the list.
     var requiresExpanded: Bool {
         switch self {
-        case .copy, .copyFile, .copyName, .copyPath, .copyText, .pasteFile, .quickLook, .openInApp,
+        case .copyFile, .copyName, .copyPath, .copyText, .pasteFile, .quickLook, .openInApp,
             .showDetails, .toggleFavorite, .hideFromSearch, .quit, .forceQuit, .minimizeWindow,
             .hideApp, .restart, .edit, .duplicate, .showInFinder:
             true
@@ -105,7 +103,7 @@ enum PaletteShortcut: Equatable {
 
     var closesMenu: Bool {
         switch self {
-        case .delete, .deleteAll, .copy, .copyFile, .copyName, .copyPath, .copyText, .copyCalculation,
+        case .delete, .deleteAll, .copyFile, .copyName, .copyPath, .copyText, .copyCalculation,
             .quickLook, .openInApp, .showDetails, .toggleFavorite, .hideFromSearch, .minimizeWindow,
             .newItem, .settings, .edit, .duplicate, .showInFinder:
             true

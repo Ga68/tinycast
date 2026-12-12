@@ -46,8 +46,7 @@ struct PaletteShortcutTests {
         Chord(
             testDescription: "⌃⌘C copies the path", key: "c", command: true, control: true,
             expected: .copyPath),
-        Chord(
-            testDescription: "⌘C offers Copy to the selected row", key: "c", command: true, expected: .copy),
+        Chord(testDescription: "bare ⌘C stays with the search field", key: "c", command: true, expected: nil),
         Chord(
             testDescription: "Shift is read first when several second modifiers are held",
             key: "c", command: true, shift: true, option: true, control: true, expected: .copyFile),
@@ -161,7 +160,7 @@ struct PaletteShortcutTests {
     }
 
     @Test(arguments: [
-        PaletteShortcut.copy, .copyFile, .copyName, .copyPath, .copyText, .pasteFile, .quickLook, .openInApp,
+        PaletteShortcut.copyFile, .copyName, .copyPath, .copyText, .pasteFile, .quickLook, .openInApp,
         .showDetails, .toggleFavorite, .hideFromSearch, .quit, .forceQuit, .minimizeWindow, .hideApp,
         .restart, .edit, .duplicate, .showInFinder
     ])
@@ -178,8 +177,7 @@ struct PaletteShortcutTests {
     }
 
     @Test(arguments: [
-        PaletteShortcut.delete, .deleteAll, .copy, .copyFile, .copyName, .copyPath, .copyText,
-        .copyCalculation,
+        PaletteShortcut.delete, .deleteAll, .copyFile, .copyName, .copyPath, .copyText, .copyCalculation,
         .quickLook, .openInApp, .showDetails, .toggleFavorite, .hideFromSearch, .minimizeWindow, .newItem,
         .settings, .edit, .duplicate, .showInFinder
     ])

@@ -1121,7 +1121,7 @@ final class AppSettings {
         bookmarkOpensSourceBrowser = defaults.bool(forKey: Key.bookmarkOpensSourceBrowser.rawValue)
         bookmarkCopyShortcut =
             defaults.string(forKey: Key.bookmarkCopyShortcut.rawValue).flatMap(
-                BookmarkCopyShortcut.init(rawValue:)) ?? .commandC
+                BookmarkCopyShortcut.init(rawValue:)) ?? .commandControlC
         quicklinksEnabled = defaults.bool(forKey: Key.quicklinksEnabled.rawValue)
         quicklinksShowInLauncher =
             defaults.object(forKey: Key.quicklinksShowInLauncher.rawValue) == nil

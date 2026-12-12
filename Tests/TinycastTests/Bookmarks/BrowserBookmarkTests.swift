@@ -104,6 +104,19 @@ struct BrowserBookmarkTests {
         #expect(index.bookmarkMatches("n").isEmpty)
     }
 
+    @Test @MainActor func copyLinkUsesTheQuicklinkShortcutByDefaultAndCanSwitch() throws {
+        let preferences = try ScratchDefaults("bookmark-copy-shortcut")
+        let settings = AppSettings(defaults: preferences.defaults, domain: preferences.name)
+        #expect(settings.bookmarkCopyShortcut == .commandControlC)
+        #expect(settings.bookmarkCopyShortcut.matches(.copyPath))
+        #expect(!settings.bookmarkCopyShortcut.matches(.copyFile))
+
+        settings.bookmarkCopyShortcut = .commandShiftC
+        let restored = AppSettings(defaults: preferences.defaults, domain: preferences.name)
+        #expect(restored.bookmarkCopyShortcut.matches(.copyFile))
+        #expect(!restored.bookmarkCopyShortcut.matches(.copyPath))
+    }
+
     private func bookmark(
         _ name: String, browser: BookmarkBrowser, profile: String, file: String
     ) throws -> BrowserBookmark {
