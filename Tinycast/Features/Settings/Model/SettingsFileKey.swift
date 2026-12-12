@@ -47,7 +47,6 @@ enum SettingsFileKey: String, CaseIterable, Sendable {
     case bookmarkSearchMode = "bookmarks.searchMode"
     case bookmarkOpensSourceBrowser = "bookmarks.opensSourceBrowser"
     case bookmarkCopyShortcut = "bookmarks.copyShortcut"
-    case bookmarkStrictness = "bookmarks.strictness"
     case bookmarkCommands = "bookmarks.commands"
     case appleShortcutsEnabled = "appleShortcuts.enabled"
     case aiEnabled = "ai.enabled"

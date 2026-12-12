@@ -663,10 +663,6 @@ final class AppSettings {
         didSet { defaults.set(bookmarkCopyShortcut.rawValue, forKey: Key.bookmarkCopyShortcut.rawValue) }
     }
 
-    var bookmarkStrictness: BookmarkStrictness {
-        didSet { defaults.set(bookmarkStrictness.rawValue, forKey: Key.bookmarkStrictness.rawValue) }
-    }
-
     /// Off means fully off: no launcher entries and no registered shortcut.
     var quicklinksEnabled: Bool {
         didSet { defaults.set(quicklinksEnabled, forKey: Key.quicklinksEnabled.rawValue) }
@@ -820,7 +816,6 @@ final class AppSettings {
         case .bookmarkSearchMode: adopt(\.bookmarkSearchMode, from: stored)
         case .bookmarkOpensSourceBrowser: adopt(\.bookmarkOpensSourceBrowser, from: stored)
         case .bookmarkCopyShortcut: adopt(\.bookmarkCopyShortcut, from: stored)
-        case .bookmarkStrictness: adopt(\.bookmarkStrictness, from: stored)
         case .quicklinksEnabled: adopt(\.quicklinksEnabled, from: stored)
         case .quicklinksShowInLauncher: adopt(\.quicklinksShowInLauncher, from: stored)
         case .quicklinkOpensNewWindow: adopt(\.quicklinkOpensNewWindow, from: stored)
@@ -1127,9 +1122,6 @@ final class AppSettings {
         bookmarkCopyShortcut =
             defaults.string(forKey: Key.bookmarkCopyShortcut.rawValue).flatMap(
                 BookmarkCopyShortcut.init(rawValue:)) ?? .commandC
-        bookmarkStrictness =
-            defaults.string(forKey: Key.bookmarkStrictness.rawValue).flatMap(
-                BookmarkStrictness.init(rawValue:)) ?? .loose
         quicklinksEnabled = defaults.bool(forKey: Key.quicklinksEnabled.rawValue)
         quicklinksShowInLauncher =
             defaults.object(forKey: Key.quicklinksShowInLauncher.rawValue) == nil

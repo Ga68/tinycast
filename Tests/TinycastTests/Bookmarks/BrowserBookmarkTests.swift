@@ -84,6 +84,26 @@ struct BrowserBookmarkTests {
         #expect(commandMatch.subtitle == nil)
     }
 
+    @Test @MainActor func bothSearchModesUseGeneralSearchSensitivity() throws {
+        let scratch = try ScratchDirectory("bookmark-sensitivity")
+        let preferences = try ScratchDefaults("bookmark-sensitivity")
+        let settings = AppSettings(defaults: preferences.defaults, domain: preferences.name)
+        let index = AppIndex(
+            ranking: LauncherRankingStore(fileURL: scratch.url.appending(path: "ranking.json")),
+            aliases: AliasStore(defaults: preferences.defaults))
+        index.start(settings: settings)
+        let item = try bookmark("YNAB", browser: .brave, profile: "Default", file: "Bookmarks")
+        index.setBookmarks([item], inLauncher: true, showsBrowser: false)
+
+        settings.rootSearchSensitivity = .low
+        #expect(index.matches("n").contains { $0.id == item.id })
+        #expect(index.bookmarkMatches("n").map(\.id) == [item.id])
+
+        settings.rootSearchSensitivity = .high
+        #expect(!index.matches("n").contains { $0.id == item.id })
+        #expect(index.bookmarkMatches("n").isEmpty)
+    }
+
     private func bookmark(
         _ name: String, browser: BookmarkBrowser, profile: String, file: String
     ) throws -> BrowserBookmark {

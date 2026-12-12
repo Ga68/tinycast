@@ -67,7 +67,6 @@ enum AppSettingsKey: String, CaseIterable {
     case bookmarkSearchMode = "bookmarkSearchMode"
     case bookmarkOpensSourceBrowser = "bookmarkOpensSourceBrowser"
     case bookmarkCopyShortcut = "bookmarkCopyShortcut"
-    case bookmarkStrictness = "bookmarkStrictness"
     case quicklinksEnabled = "quicklinksEnabled"
     case quicklinksShowInLauncher = "quicklinksShowInLauncher"
     case quicklinkOpensNewWindow = "quicklinkOpensNewWindow"

@@ -59,7 +59,6 @@ enum SettingsBackupCoverage {
         "bookmarkSearchMode": .bookmarkSearchMode,
         "bookmarkOpensSourceBrowser": .bookmarkOpensSourceBrowser,
         "bookmarkCopyShortcut": .bookmarkCopyShortcut,
-        "bookmarkStrictness": .bookmarkStrictness,
         "quicklinksEnabled": .quicklinksEnabled,
         "quicklinksShowInLauncher": .quicklinksShowInLauncher,
         "quicklinkOpensNewWindow": .quicklinkOpensNewWindow,

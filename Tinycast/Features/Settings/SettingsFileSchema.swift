@@ -72,7 +72,6 @@ enum SettingsFileSchema {
         case .bookmarkSearchMode: return bind(settings, \.bookmarkSearchMode)
         case .bookmarkOpensSourceBrowser: return bind(settings, \.bookmarkOpensSourceBrowser)
         case .bookmarkCopyShortcut: return bind(settings, \.bookmarkCopyShortcut)
-        case .bookmarkStrictness: return bind(settings, \.bookmarkStrictness)
         case .bookmarkCommands: return launcher.commandsBinding(for: key, owner: .bookmarks)
         case .quicklinksEnabled: return bind(settings, \.quicklinksEnabled)
         case .quicklinksShowInLauncher: return bind(settings, \.quicklinksShowInLauncher)
@@ -197,7 +196,6 @@ extension CalcNumberStyle: SettingsFileRawValue {}
 extension SearchSensitivity: SettingsFileRawValue {}
 extension BookmarkSearchMode: SettingsFileRawValue {}
 extension BookmarkCopyShortcut: SettingsFileRawValue {}
-extension BookmarkStrictness: SettingsFileRawValue {}
 extension WindowCycle: SettingsFileRawValue {}
 extension ClipboardDefaultAction: SettingsFileRawValue {}
 extension SnippetDefaultAction: SettingsFileRawValue {}

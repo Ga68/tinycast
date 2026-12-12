@@ -366,7 +366,6 @@ final class AppIndex {
         let rankingRevision: Int
         let aliasRevision: Int
         let sensitivity: SearchSensitivity
-        let bookmarkSensitivity: SearchSensitivity
     }
 
     private struct ResultsKey: Equatable {
@@ -518,7 +517,7 @@ final class AppIndex {
         let key = MatchKey(
             query: rawQuery, limit: limit, entriesRevision: bookmarkRevision,
             rankingRevision: ranking.revision, aliasRevision: aliases.revision,
-            sensitivity: bookmarkSensitivity, bookmarkSensitivity: bookmarkSensitivity)
+            sensitivity: sensitivity)
         return bookmarkMatchMemo.value(for: key) {
             let query = LauncherOrder.Query(rawQuery)
             let usage = ranking.snapshot()
@@ -835,23 +834,18 @@ final class AppIndex {
 
     private var sensitivity: SearchSensitivity { settings?.rootSearchSensitivity ?? .default }
 
-    private var bookmarkSensitivity: SearchSensitivity { settings?.bookmarkStrictness.sensitivity ?? .low }
-
     private func matchKey(_ query: String, limit: Int) -> MatchKey {
         MatchKey(
             query: query, limit: limit, entriesRevision: entriesRevision, rankingRevision: ranking.revision,
-            aliasRevision: aliases.revision, sensitivity: sensitivity,
-            bookmarkSensitivity: bookmarksInLauncher ? bookmarkSensitivity : sensitivity)
+            aliasRevision: aliases.revision, sensitivity: sensitivity)
     }
 
     private func rank(_ q: String, limit: Int) -> [AppEntry] {
         Signposts.interval("AppIndex.rank") {
             let usage = ranking.snapshot()
-            let bookmarkSensitivity = bookmarkSensitivity
             return LauncherOrder.ranked(
                 searchEntries, query: LauncherOrder.Query(q), sensitivity: sensitivity, limit: limit,
-                profile: \.search, signals: { self.signals(for: $0, usage: usage) },
-                sensitivityOverride: { $0.kind == .bookmark ? bookmarkSensitivity : nil })
+                profile: \.search, signals: { self.signals(for: $0, usage: usage) })
         }
     }
 

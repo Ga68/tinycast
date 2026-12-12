@@ -63,7 +63,6 @@ extension SettingsBackup {
             bookmarkSearchMode: s.bookmarkSearchMode.rawValue,
             bookmarkOpensSourceBrowser: s.bookmarkOpensSourceBrowser,
             bookmarkCopyShortcut: s.bookmarkCopyShortcut.rawValue,
-            bookmarkStrictness: s.bookmarkStrictness.rawValue,
             quicklinksEnabled: s.quicklinksEnabled,
             quicklinksShowInLauncher: s.quicklinksShowInLauncher,
             extensionsShowInLauncher: s.extensionsShowInLauncher,
@@ -420,10 +419,6 @@ extension SettingsBackup {
         }
         if let shortcut = s.bookmarkCopyShortcut.flatMap(BookmarkCopyShortcut.init(rawValue:)) {
             settings.bookmarkCopyShortcut = shortcut
-            count += 1
-        }
-        if let strictness = s.bookmarkStrictness.flatMap(BookmarkStrictness.init(rawValue:)) {
-            settings.bookmarkStrictness = strictness
             count += 1
         }
         if let flag = s.quicklinksEnabled {

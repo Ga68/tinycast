@@ -81,7 +81,6 @@ struct SettingsBackup: Codable {
         var bookmarkSearchMode: String?
         var bookmarkOpensSourceBrowser: Bool?
         var bookmarkCopyShortcut: String?
-        var bookmarkStrictness: String?
         var quicklinksEnabled: Bool?
         var quicklinksShowInLauncher: Bool?
         var extensionsShowInLauncher: Bool?

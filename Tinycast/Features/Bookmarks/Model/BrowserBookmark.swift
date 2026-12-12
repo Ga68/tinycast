@@ -33,28 +33,6 @@ enum BookmarkSearchMode: String, CaseIterable, Identifiable, Sendable {
     }
 }
 
-enum BookmarkStrictness: String, CaseIterable, Identifiable, Sendable {
-    case loose, balanced, strict
-
-    var id: String { rawValue }
-
-    var title: String {
-        switch self {
-        case .loose: String(localized: "Loose")
-        case .balanced: String(localized: "Balanced")
-        case .strict: String(localized: "Strict")
-        }
-    }
-
-    var sensitivity: SearchSensitivity {
-        switch self {
-        case .loose: .low
-        case .balanced: .medium
-        case .strict: .high
-        }
-    }
-}
-
 enum BookmarkCopyShortcut: String, CaseIterable, Identifiable, Sendable {
     case commandC, commandOptionC
 

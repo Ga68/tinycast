@@ -46,7 +46,7 @@ enum SyncSettingScope {
             .autoSwitchInputSource, .supportReminders, .openOnCursorScreen, .paletteDraggable,
             .calcNumberStyle, .launcherShowsSuggestions, .rootSearchSensitivity,
             .customCommandsShowInLauncher, .quicklinksShowInLauncher, .quicklinkOpensNewWindow,
-            .bookmarkSearchMode, .bookmarkOpensSourceBrowser, .bookmarkCopyShortcut, .bookmarkStrictness,
+            .bookmarkSearchMode, .bookmarkOpensSourceBrowser, .bookmarkCopyShortcut,
             .quicklinkPassesSelectedText, .quicklinkConfirmsBeforeDelete, .aiWebSearch,
             .aiChoices, .aiExpandsReasoning, .aiUsageMenuBar, .aiUsageAlerts, .aiOpensTo, .aiNewChatAfter,
             .aiToolRounds,

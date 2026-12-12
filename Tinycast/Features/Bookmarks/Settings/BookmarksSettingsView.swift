@@ -57,14 +57,6 @@ struct BookmarksSettingsView: View {
                         Text(verbatim: shortcut.label).tag(shortcut)
                     }
                 }
-                Picker(selection: $settings.bookmarkStrictness) {
-                    ForEach(BookmarkStrictness.allCases) { strictness in
-                        Text(strictness.title).tag(strictness)
-                    }
-                } label: {
-                    Text("Search Strictness")
-                    Text("Use stricter matching to hide loose results on short queries.")
-                }
             } header: {
                 SettingsSectionHeader(.bookmarkBehaviour)
             }

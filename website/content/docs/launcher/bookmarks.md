@@ -18,7 +18,7 @@ blocks a browser’s bookmark file, the Bookmarks pane identifies the browser an
 
 Choose **Open Bookmark’s Browser** to open links in their source browser and see its name beside
 the bookmark. Otherwise links use the macOS default browser. **Copy Link Shortcut** chooses between
-⌘C and ⌘⌥C. **Search Strictness** changes how close a bookmark has to match.
+⌘C and ⌘⌥C. Both bookmark search modes use **Search sensitivity** in Settings → General.
 
 The list updates from the bookmark files on your Mac. Editing, moving, and deleting bookmarks stay
 in the browser.

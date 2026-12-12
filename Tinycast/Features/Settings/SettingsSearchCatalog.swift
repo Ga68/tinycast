@@ -380,7 +380,6 @@ enum SettingsSearchCatalog {
         .init(group: .bookmarkBehaviour, "Search Bookmarks In", keywords: ["launcher", "keyword"]),
         .init(group: .bookmarkBehaviour, "Open Bookmark’s Browser", keywords: ["source", "default"]),
         .init(group: .bookmarkBehaviour, "Copy Link Shortcut", keywords: ["url", "clipboard"]),
-        .init(group: .bookmarkBehaviour, "Search Strictness", keywords: ["loose", "balanced", "strict"]),
         .init(group: .bookmarkCommands, "Search Bookmarks", keywords: ["alias", "shortcut"])
     ]
 
