@@ -6,8 +6,6 @@ enum SettingsTab: CaseIterable, Identifiable {
     /// The case, never an index: a selectable `List` flattens section and row IDs together.
     var id: Self { self }
 
-    var artworkName: String? { self == .bookmarks ? BookmarkArtwork.name : nil }
-
     init?(slug: String) {
         guard let tab = Self.allCases.first(where: { $0.slug == slug }) else { return nil }
         self = tab

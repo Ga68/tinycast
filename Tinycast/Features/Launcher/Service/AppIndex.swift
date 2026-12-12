@@ -225,7 +225,7 @@ struct AppEntry: Identifiable, Hashable, Sendable {
         case .quicklink:
             return .tile(symbol: symbolName ?? Quicklink.sfSymbol, tint: SettingsTab.quicklinks.tint)
         case .bookmark:
-            return BookmarkArtwork.entryIcon ?? .tile(symbol: "bookmark", tint: .red)
+            return .tile(symbol: SettingsTab.bookmarks.systemImage, tint: SettingsTab.bookmarks.tint)
         case .snippet: return .tile(symbol: "text.quote", tint: SettingsTab.snippets.tint)
         case .customCommand:
             return .tile(symbol: symbolName ?? CustomCommand.sfSymbol, tint: SettingsTab.commands.tint)

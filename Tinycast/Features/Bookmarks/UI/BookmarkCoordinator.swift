@@ -1,14 +1,5 @@
-import AppKit
+import Foundation
 import Observation
-
-enum BookmarkArtwork {
-    static let name = "BrowserBookmarks"
-    static let resource = Bundle.main.url(forResource: name, withExtension: "png")
-
-    static var entryIcon: EntryIcon? {
-        resource.map { .artwork(path: $0.path, extent: 1) }
-    }
-}
 
 @MainActor
 @Observable
