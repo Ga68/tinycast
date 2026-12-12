@@ -49,10 +49,9 @@ enum DeepLinkConsentPolicy {
             .runShellCommand, .switchToPreviousRoom, .tidyCurrentRoom, .quit:
             true
         case .quickAI, .aiChat, .calculatorHistory, .clipboardHistory, .searchEmoji, .searchFiles,
-            .searchBrowserBookmarks,
-            .searchMenuItems, .switchWindows, .switchWindowsBackwards, .createCustomCommand,
-            .searchCustomCommands, .define, .mySchedule, .createEvent, .showNotes, .createNote,
-            .searchNotes, .createWindowLayout, .switchRoom, .createRoom, .createQuicklink,
+            .searchBrowserBookmarks, .searchMenuItems, .switchWindows, .switchWindowsBackwards,
+            .createCustomCommand, .searchCustomCommands, .define, .mySchedule, .createEvent, .showNotes,
+            .createNote, .searchNotes, .createWindowLayout, .switchRoom, .createRoom, .createQuicklink,
             .searchQuicklinks, .importQuicklinks, .exportQuicklinks, .searchSnippets, .createSnippet,
             .exportSettings, .importSettings, .importFromRaycast, .checkForUpdates, .settings, .about,
             .support:
