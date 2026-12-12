@@ -384,6 +384,7 @@ final class AppIndex {
     @ObservationIgnored private var bookmarkMatchMemo = Memo<MatchKey, [AppEntry]>()
     @ObservationIgnored private var resultsMemo = Memo<ResultsKey, Results>()
     private var entriesRevision = 0
+    private var bookmarkRevision = 0
 
     private static let systemActionEntries: [AppEntry] = SystemActionCatalog.all
         .map { command in
@@ -406,8 +407,6 @@ final class AppIndex {
     private var windowRoomEntries: [AppEntry] = []
     private var quicklinkEntries: [AppEntry] = []
     private var bookmarkEntries: [AppEntry] = []
-    private var bookmarkRevision = 0
-    private var bookmarksInLauncher = false
     private var appleShortcutEntries: [AppEntry] = []
     private var customQuickActionEntries: [AppEntry] = []
     private var extensionEntries: [AppEntry] = []
@@ -416,6 +415,7 @@ final class AppIndex {
     private(set) var hiddenCommands: Set<CommandID> = []
     /// Kept out of launcher search by a "Show in launcher" switch, yet still runnable by shortcut.
     private(set) var unlistedCommands: Set<CommandID> = []
+    private var bookmarksInLauncher = false
     private var nameCache = BundleNameCache()
     private var paneCache: SettingsPaneScanner.Cache?
     private var isRefreshing = false
