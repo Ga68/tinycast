@@ -320,6 +320,11 @@ struct LauncherScreen: PaletteScreen {
     }
 
     func perform(_ shortcut: PaletteShortcut, at selection: Int) -> Bool {
+        if let entry = entry(at: selection), entry.kind == .bookmark,
+            core.bookmarkCoordinator.perform(shortcut, entry: entry)
+        {
+            return true
+        }
         if shortcut == .toggleFavorite { return toggleFavorite(at: selection) }
         if let file = file(at: selection),
             FileSearchActionsMenu.perform(shortcut, result: file, core: core)

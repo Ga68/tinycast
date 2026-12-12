@@ -10,7 +10,7 @@ the menu bar icon. It's a regular, resizable window.
 `ocr` finds **Search text in images and PDFs**, and `caps lock` finds **Hyper Key**. Choosing a
 result takes you straight to that setting.
 
-There are 24 panes in four groups.
+There are 25 panes in four groups.
 
 ## General
 
@@ -69,6 +69,7 @@ granted, and opens the right System Settings pane. See [Permissions](/docs/permi
 | System Actions  | **Enable System Actions**, and a row per action                                                                                       |
 | Commands        | **Enable Commands**, a row per built-in command, and [Custom Commands](/docs/launcher/commands#custom-commands)                       |
 | Quicklinks      | [Quicklinks](/docs/launcher/quicklinks) switch, its commands, behavior, import and export                                             |
+| Bookmarks       | [Bookmarks](/docs/launcher/bookmarks) switch, browser selection, search location, link behavior, matching and command shortcut |
 | Apple Shortcuts | [Apple Shortcuts](/docs/features/apple-shortcuts) switch (**Off**), a row per shortcut from the Shortcuts app, and **Open Shortcuts** |
 | Fallbacks       | Which [fallbacks](/docs/launcher/fallbacks) show under a search, and their order                                                      |
 

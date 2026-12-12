@@ -8,8 +8,14 @@ struct SettingsTabIcon: View {
     var size = Theme.Size.settingsRowIcon
 
     var body: some View {
-        IconTile(symbol: tab.systemImage, tint: tab.tint)
-            .frame(width: size, height: size)
+        Group {
+            if let name = tab.artworkName, let image = NSImage(named: NSImage.Name(name)) {
+                Image(nsImage: image).resizable()
+            } else {
+                IconTile(symbol: tab.systemImage, tint: tab.tint)
+            }
+        }
+        .frame(width: size, height: size)
     }
 }
 

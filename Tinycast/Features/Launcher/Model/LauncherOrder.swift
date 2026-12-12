@@ -54,14 +54,16 @@ enum LauncherOrder {
 
     static func ranked<Item>(
         _ items: [Item], query: Query, sensitivity: SearchSensitivity, limit: Int,
-        profile: (Item) -> SearchProfile, signals: (Item) -> Signals
+        profile: (Item) -> SearchProfile, signals: (Item) -> Signals,
+        sensitivityOverride: (Item) -> SearchSensitivity? = { _ in nil }
     ) -> [Item] {
         guard !query.isEmpty else { return [] }
         let scored = items.enumerated().compactMap { position, item -> (Item, Candidate)? in
             let signals = signals(item)
             guard
                 let facts = Facts(
-                    profile: profile(item), signals: signals, query: query, sensitivity: sensitivity)
+                    profile: profile(item), signals: signals, query: query,
+                    sensitivity: sensitivityOverride(item) ?? sensitivity)
             else { return nil }
             return (item, Candidate(facts: facts, signals: signals, position: position))
         }

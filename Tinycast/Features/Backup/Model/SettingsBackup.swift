@@ -77,6 +77,11 @@ struct SettingsBackup: Codable {
         var windowLayoutsShowInLauncher: Bool?
         var windowRoomsShowInLauncher: Bool?
         // Carried, unlike `snippetsEnabled`: opening a link grants no permission class of its own.
+        var bookmarkBrowsers: [String]?
+        var bookmarkSearchMode: String?
+        var bookmarkOpensSourceBrowser: Bool?
+        var bookmarkCopyShortcut: String?
+        var bookmarkStrictness: String?
         var quicklinksEnabled: Bool?
         var quicklinksShowInLauncher: Bool?
         var extensionsShowInLauncher: Bool?

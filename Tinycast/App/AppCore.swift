@@ -250,6 +250,10 @@ final class AppCore {
     @ObservationIgnored private(set) lazy var calendarCoordinator = CalendarCoordinator(
         store: calendarStore, clock: meetingClock, appIndex: appIndex, settings: settings,
         paletteCoordinator: paletteCoordinator, core: self)
+    @ObservationIgnored private(set) lazy var bookmarkCoordinator = BookmarkCoordinator(
+        settings: settings, appIndex: appIndex, palette: paletteCoordinator, state: palette,
+        message: { [weak self] message, tone in self?.showMessage(message, tone: tone) })
+
     @ObservationIgnored private(set) lazy var fileSearchCoordinator = FileSearchCoordinator(
         settings: settings, appIndex: appIndex, session: fileSearch, indexer: fileIndexer,
         palette: palette, paletteCoordinator: paletteCoordinator,
@@ -352,6 +356,7 @@ final class AppCore {
             extensions.start(appIndex: appIndex, coordinator: extensionCoordinator)
             extensionCoordinator.applyEnabled()
             fileSearchCoordinator.applyEnabled()
+            bookmarkCoordinator.applySettings()
             windowSwitchCoordinator.applyEnabled()
             menuSearchCoordinator.applyEnabled()
             fileSearchCoordinator.applyPolicy()
@@ -725,6 +730,7 @@ final class AppCore {
         textInjector.prepareForTermination()
         snippetListener.stop()
         snippetsStore.stop()
+        bookmarkCoordinator.stop()
         aiChats.reset()
         chatGPTSubscription.stop()
         mcpOAuth.stop()
@@ -845,6 +851,13 @@ final class AppCore {
             { _ = $0.clipboardEnabled }, reproject: { $0.clipboardCoordinator.applyEnabled() })
         track(
             { _ = $0.clipboardTextSearchEnabled }, reproject: { $0.applyClipboardTextSearch() })
+        track(
+            {
+                _ = $0.bookmarksEnabled
+                _ = $0.bookmarkBrowsers
+                _ = $0.bookmarkSearchMode
+                _ = $0.bookmarkOpensSourceBrowser
+            }, reproject: { $0.bookmarkCoordinator.applySettings() })
         track({ _ = $0.fileSearchEnabled }, reproject: { $0.fileSearchCoordinator.applyEnabled() })
         track(
             { _ = $0.fileSearchShowInLauncher },

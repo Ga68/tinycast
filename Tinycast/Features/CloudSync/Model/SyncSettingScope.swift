@@ -19,7 +19,7 @@ enum SyncSettingScope {
         // A feature's switch is enabled per Mac, and a folder, scope or device names this Mac.
         case .language, .applicationsEnabled, .searchScopes, .systemSettingsEnabled,
             .systemActionsEnabled, .builtInCommandsEnabled, .customCommandsEnabled,
-            .quicklinksEnabled, .appleShortcutsEnabled, .aiEnabled, .dictationModel,
+            .quicklinksEnabled, .bookmarkBrowsers, .appleShortcutsEnabled, .aiEnabled, .dictationModel,
             .dictationMicrophone, .fileSearchEnabled, .fileSearchScopes, .notesEnabled,
             .notesFolder, .snippetsFolder, .navigationEnabled, .windowManagementEnabled,
             .clipboardEnabled:
@@ -37,7 +37,7 @@ enum SyncSettingScope {
         case .customWindowSizes, .windowLayouts, .windowRooms: .windowLayouts
         case .launcherShortcut, .hyperKey, .hyperKeyIncludesShift, .hyperKeyQuickPress,
             .hyperKeySecureInputCompatibility, .applications, .systemSettings, .systemActions,
-            .builtInCommands, .quicklinkCommands, .aiCommands, .quickActionCommands,
+            .builtInCommands, .quicklinkCommands, .bookmarkCommands, .aiCommands, .quickActionCommands,
             .dictationShortcut, .fileSearchCommands, .notesCommands, .snippetsCommands,
             .navigationCommands, .windowShortcuts, .windowAliases, .windowManagementCommands,
             .clipboardCommands, .emojiCommands, .calendarCommands:
@@ -46,6 +46,7 @@ enum SyncSettingScope {
             .autoSwitchInputSource, .supportReminders, .openOnCursorScreen, .paletteDraggable,
             .calcNumberStyle, .launcherShowsSuggestions, .rootSearchSensitivity,
             .customCommandsShowInLauncher, .quicklinksShowInLauncher, .quicklinkOpensNewWindow,
+            .bookmarkSearchMode, .bookmarkOpensSourceBrowser, .bookmarkCopyShortcut, .bookmarkStrictness,
             .quicklinkPassesSelectedText, .quicklinkConfirmsBeforeDelete, .aiWebSearch,
             .aiChoices, .aiExpandsReasoning, .aiUsageMenuBar, .aiUsageAlerts, .aiOpensTo, .aiNewChatAfter,
             .aiToolRounds,

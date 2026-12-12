@@ -12,6 +12,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
     case clipboardHistory = "command:clipboard-history"
     case pasteSequentially = "command:paste-sequentially"
     case searchEmoji = "command:search-emoji"
+    case searchBrowserBookmarks = "command:search-browser-bookmarks"
     case searchFiles = "command:search-files"
     case searchMenuItems = "command:search-menu-items"
     case switchWindows = "command:switch-windows"
@@ -90,6 +91,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         case .pasteSequentially: return "Paste Sequentially"
         case .searchEmoji: return "Search Emoji & Symbols"
         case .searchFiles: return "Search Files"
+        case .searchBrowserBookmarks: return "Search Browser Bookmarks"
         case .searchMenuItems: return "Search Menu Bar Items"
         case .switchWindows: return "Switch Windows"
         case .switchWindowsBackwards: return "Switch Windows Backwards"
@@ -143,6 +145,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         case .pasteSequentially: return "arrow.right.doc.on.clipboard"
         case .searchEmoji: return "face.smiling.inverse"
         case .searchFiles: return "doc.text.magnifyingglass"
+        case .searchBrowserBookmarks: return "bookmark"
         case .searchMenuItems: return "menubar.rectangle"
         case .switchWindows, .switchWindowsBackwards: return "macwindow.on.rectangle"
         case .openCamera: return "camera.fill"
@@ -194,6 +197,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
             .createCustomCommand, .searchCustomCommands:
             return .graphite
         case .openCamera, .settings, .about: return .gray
+        case .searchBrowserBookmarks: return .red
         case .define, .searchSnippets, .createSnippet: return .brown
         case .joinNextMeeting, .mySchedule, .createEvent, .copyMeetingLink, .openInCalendar, .quit:
             return .red

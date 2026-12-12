@@ -4,7 +4,7 @@ description: One search across everything Tinycast knows about, and how it order
 ---
 
 The launcher is the root screen. One search covers your apps, System Settings panes, commands,
-quicklinks, Apple Shortcuts, snippets, system actions, window commands, layouts and rooms, custom
+quicklinks, bookmarks, Apple Shortcuts, snippets, system actions, window commands, layouts and rooms, custom
 commands, Quick Actions, extension commands and upcoming meetings.
 
 <kbd>return</kbd> opens the selection. <kbd>⌘</kbd><kbd>K</kbd> shows everything else you can do
@@ -15,7 +15,7 @@ with it.
 [Favorites](/docs/launcher/favorites) come first, then upcoming Meetings and
 [Suggestions](#suggestions), followed by each section in this order:
 
-Applications → System Settings → Extensions → Quicklinks → Apple Shortcuts → Snippets → System
+Applications → System Settings → Extensions → Quicklinks → Bookmarks → Apple Shortcuts → Snippets → System
 Actions → Window Layouts → Rooms → Window Management → Custom Commands → Quick Actions → Commands
 
 Within a section, the entries you open most come first, then entries with an alias. The rest are

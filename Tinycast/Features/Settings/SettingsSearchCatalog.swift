@@ -107,7 +107,7 @@ enum SettingsSearchCatalog {
 
     static let entries: [SettingsSearchEntry] =
         general + iCloudSync + applications + systemSettings + systemActions + commands + quicklinks
-        + appleShortcuts + fallbacks + clipboard + snippets + fileSearch + windowManagement
+        + bookmarks + appleShortcuts + fallbacks + clipboard + snippets + fileSearch + windowManagement
         + navigation + notes + calendar + emoji + ai + quickActions + dictation + extensions + permissions
         + backup + about
 
@@ -371,6 +371,17 @@ enum SettingsSearchCatalog {
         .init(.dictationOutput, "When finished"),
         .init(.dictationOutput, "Adapt capitalization", keywords: ["uppercase", "lowercase", "sentence"]),
         .init(.dictationOutput, "Insert while recording", keywords: ["live", "streaming", "chunk", "pause"])
+    ]
+
+    private static let bookmarks: [SettingsSearchEntry] = [
+        .init(pane: .bookmarks, keywords: ["bookmark", "browser", "brave", "chrome"]),
+        .init(.bookmarksEnable, "Enable Bookmarks", keywords: ["bookmark"]),
+        .init(group: .bookmarkBrowsers, "Browsers", keywords: ["profiles", "brave", "chrome"]),
+        .init(group: .bookmarkBehaviour, "Search Bookmarks In", keywords: ["launcher", "keyword"]),
+        .init(group: .bookmarkBehaviour, "Open Bookmark’s Browser", keywords: ["source", "default"]),
+        .init(group: .bookmarkBehaviour, "Copy Link Shortcut", keywords: ["url", "clipboard"]),
+        .init(group: .bookmarkBehaviour, "Search Strictness", keywords: ["loose", "balanced", "strict"]),
+        .init(group: .bookmarkCommands, "Search Browser Bookmarks", keywords: ["alias", "shortcut"])
     ]
 
     private static let fileSearch: [SettingsSearchEntry] = [

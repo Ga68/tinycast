@@ -641,6 +641,32 @@ final class AppSettings {
         }
     }
 
+    var bookmarksEnabled: Bool {
+        didSet { defaults.set(bookmarksEnabled, forKey: Key.bookmarksEnabled.rawValue) }
+    }
+
+    var hasBookmarkBrowserSelection: Bool { defaults.object(forKey: Key.bookmarkBrowsers.rawValue) != nil }
+
+    var bookmarkBrowsers: [String] {
+        didSet { defaults.set(bookmarkBrowsers, forKey: Key.bookmarkBrowsers.rawValue) }
+    }
+
+    var bookmarkSearchMode: BookmarkSearchMode {
+        didSet { defaults.set(bookmarkSearchMode.rawValue, forKey: Key.bookmarkSearchMode.rawValue) }
+    }
+
+    var bookmarkOpensSourceBrowser: Bool {
+        didSet { defaults.set(bookmarkOpensSourceBrowser, forKey: Key.bookmarkOpensSourceBrowser.rawValue) }
+    }
+
+    var bookmarkCopyShortcut: BookmarkCopyShortcut {
+        didSet { defaults.set(bookmarkCopyShortcut.rawValue, forKey: Key.bookmarkCopyShortcut.rawValue) }
+    }
+
+    var bookmarkStrictness: BookmarkStrictness {
+        didSet { defaults.set(bookmarkStrictness.rawValue, forKey: Key.bookmarkStrictness.rawValue) }
+    }
+
     /// Off means fully off: no launcher entries and no registered shortcut.
     var quicklinksEnabled: Bool {
         didSet { defaults.set(quicklinksEnabled, forKey: Key.quicklinksEnabled.rawValue) }
@@ -789,6 +815,12 @@ final class AppSettings {
         case .windowKeepsProportions: adopt(\.windowKeepsProportions, from: stored)
         case .windowLayoutsShowInLauncher: adopt(\.windowLayoutsShowInLauncher, from: stored)
         case .windowRoomsShowInLauncher: adopt(\.windowRoomsShowInLauncher, from: stored)
+        case .bookmarksEnabled: adopt(\.bookmarksEnabled, from: stored)
+        case .bookmarkBrowsers: adopt(\.bookmarkBrowsers, from: stored)
+        case .bookmarkSearchMode: adopt(\.bookmarkSearchMode, from: stored)
+        case .bookmarkOpensSourceBrowser: adopt(\.bookmarkOpensSourceBrowser, from: stored)
+        case .bookmarkCopyShortcut: adopt(\.bookmarkCopyShortcut, from: stored)
+        case .bookmarkStrictness: adopt(\.bookmarkStrictness, from: stored)
         case .quicklinksEnabled: adopt(\.quicklinksEnabled, from: stored)
         case .quicklinksShowInLauncher: adopt(\.quicklinksShowInLauncher, from: stored)
         case .quicklinkOpensNewWindow: adopt(\.quicklinkOpensNewWindow, from: stored)
@@ -1086,6 +1118,18 @@ final class AppSettings {
         windowRoomsShowInLauncher =
             defaults.object(forKey: Key.windowRoomsShowInLauncher.rawValue) == nil
             || defaults.bool(forKey: Key.windowRoomsShowInLauncher.rawValue)
+        bookmarksEnabled = defaults.bool(forKey: Key.bookmarksEnabled.rawValue)
+        bookmarkBrowsers = defaults.stringArray(forKey: Key.bookmarkBrowsers.rawValue) ?? []
+        bookmarkSearchMode =
+            defaults.string(forKey: Key.bookmarkSearchMode.rawValue).flatMap(
+                BookmarkSearchMode.init(rawValue:)) ?? .launcher
+        bookmarkOpensSourceBrowser = defaults.bool(forKey: Key.bookmarkOpensSourceBrowser.rawValue)
+        bookmarkCopyShortcut =
+            defaults.string(forKey: Key.bookmarkCopyShortcut.rawValue).flatMap(
+                BookmarkCopyShortcut.init(rawValue:)) ?? .commandC
+        bookmarkStrictness =
+            defaults.string(forKey: Key.bookmarkStrictness.rawValue).flatMap(
+                BookmarkStrictness.init(rawValue:)) ?? .loose
         quicklinksEnabled = defaults.bool(forKey: Key.quicklinksEnabled.rawValue)
         quicklinksShowInLauncher =
             defaults.object(forKey: Key.quicklinksShowInLauncher.rawValue) == nil

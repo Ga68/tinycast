@@ -59,6 +59,7 @@ struct MainAppStatus: Codable, Equatable, Sendable {
     var modifierTapsNeedAccessibility = false
     var snippetsNeedAccessibility = false
     var fileIndex: FileIndexer.Status = .off
+    var bookmarkAccessDenied: Set<BookmarkBrowser> = []
     var cloudSync = CloudSync()
     var dictationModels = DictationModels()
     var mcpStatuses: [UUID: MCPServerStatus] = [:]

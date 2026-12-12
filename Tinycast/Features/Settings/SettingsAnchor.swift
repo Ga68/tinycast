@@ -34,6 +34,10 @@ extension SettingsAnchor {
     static let commandsCommands = Self(tab: .commands, title: "Commands")
     static let commandsCustomCommands = Self(tab: .commands, title: "Custom Commands")
 
+    static let bookmarksEnable = Self(tab: .bookmarks, title: "Enable Bookmarks")
+    static let bookmarkBrowsers = Self(tab: .bookmarks, title: "Browsers")
+    static let bookmarkBehaviour = Self(tab: .bookmarks, title: "Behaviour")
+    static let bookmarkCommands = Self(tab: .bookmarks, title: "Commands")
     static let quicklinksQuicklinks = Self(tab: .quicklinks, title: "Quicklinks")
     static let quicklinksCommands = Self(tab: .quicklinks, title: "Commands")
     static let quicklinksBehaviour = Self(tab: .quicklinks, title: "Behaviour")

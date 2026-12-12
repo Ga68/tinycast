@@ -415,6 +415,7 @@ final class SettingsProcessController {
             modifierTapsNeedAccessibility: core.hotKeys.modifierTapMonitor.needsAccessibility,
             snippetsNeedAccessibility: core.snippetListener.status == .needsAccessibility,
             fileIndex: core.fileIndexer.status,
+            bookmarkAccessDenied: core.bookmarkCoordinator.accessDenied,
             cloudSync: MainAppStatus.CloudSync(
                 status: cloud.status, stopReason: cloud.stopReason, counts: cloud.counts,
                 thisMac: cloud.devices.name, otherDevices: cloud.otherDevices),

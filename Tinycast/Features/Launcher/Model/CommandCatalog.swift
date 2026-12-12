@@ -39,7 +39,8 @@ enum CommandCatalog {
         AppEntry(
             id: id.rawValue, name: id.name, url: url ?? placeholderURL(id), bundleID: nil,
             kind: id.entryKind, settingsOwner: id.owner, subtitle: subtitle,
-            alternateTitles: [id.englishName])
+            alternateTitles: [id.englishName],
+            iconOverride: id == .searchBrowserBookmarks ? BookmarkArtwork.entryIcon : nil)
     }
 
     nonisolated private static func placeholderURL(_ id: CommandID) -> URL {
@@ -57,6 +58,7 @@ extension SettingsTab {
         case .ai: [.quickAI, .aiChat]
         case .quickActions: [.fixGrammar, .rewrite, .translate, .summarize]
         case .fileSearch: [.searchFiles]
+        case .bookmarks: [.searchBrowserBookmarks]
         case .notes: [.showNotes, .createNote, .searchNotes]
         case .snippets: [.searchSnippets, .createSnippet]
         case .navigation: [.switchWindows, .switchWindowsBackwards, .searchMenuItems]

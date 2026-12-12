@@ -55,6 +55,11 @@ enum SettingsBackupCoverage {
         "windowKeepsProportions": .windowKeepsProportions,
         "windowLayoutsShowInLauncher": .windowLayoutsShowInLauncher,
         "windowRoomsShowInLauncher": .windowRoomsShowInLauncher,
+        "bookmarkBrowsers": .bookmarkBrowsers,
+        "bookmarkSearchMode": .bookmarkSearchMode,
+        "bookmarkOpensSourceBrowser": .bookmarkOpensSourceBrowser,
+        "bookmarkCopyShortcut": .bookmarkCopyShortcut,
+        "bookmarkStrictness": .bookmarkStrictness,
         "quicklinksEnabled": .quicklinksEnabled,
         "quicklinksShowInLauncher": .quicklinksShowInLauncher,
         "quicklinkOpensNewWindow": .quicklinkOpensNewWindow,
@@ -121,6 +126,8 @@ enum SettingsBackupCoverage {
             "Names a keyboard input source installed on this Mac; another Mac may not have it.",
         AppSettingsKey.meetingBrowser.rawValue:
             "Names a browser installed on this Mac; another Mac may not have it.",
+        AppSettingsKey.bookmarksEnabled.rawValue:
+            "Reading browser bookmarks is a local opt-in; an import must not enable it.",
         AppSettingsKey.calendarEnabled.rawValue:
             "Doubles as consent to read your calendar; an import must not grant calendar access.",
         AppSettingsKey.autoJoinMeetings.rawValue:

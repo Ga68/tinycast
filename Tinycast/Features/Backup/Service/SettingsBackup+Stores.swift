@@ -59,6 +59,11 @@ extension SettingsBackup {
             windowKeepsProportions: s.windowKeepsProportions,
             windowLayoutsShowInLauncher: s.windowLayoutsShowInLauncher,
             windowRoomsShowInLauncher: s.windowRoomsShowInLauncher,
+            bookmarkBrowsers: s.hasBookmarkBrowserSelection ? s.bookmarkBrowsers : nil,
+            bookmarkSearchMode: s.bookmarkSearchMode.rawValue,
+            bookmarkOpensSourceBrowser: s.bookmarkOpensSourceBrowser,
+            bookmarkCopyShortcut: s.bookmarkCopyShortcut.rawValue,
+            bookmarkStrictness: s.bookmarkStrictness.rawValue,
             quicklinksEnabled: s.quicklinksEnabled,
             quicklinksShowInLauncher: s.quicklinksShowInLauncher,
             extensionsShowInLauncher: s.extensionsShowInLauncher,
@@ -396,6 +401,29 @@ extension SettingsBackup {
         }
         if let flag = s.windowRoomsShowInLauncher {
             settings.windowRoomsShowInLauncher = flag
+            count += 1
+        }
+        if let browsers = s.bookmarkBrowsers {
+            settings.bookmarkBrowsers = Array(
+                Set(browsers.compactMap { BookmarkBrowser(rawValue: $0)?.rawValue })
+            )
+            .sorted()
+            count += 1
+        }
+        if let mode = s.bookmarkSearchMode.flatMap(BookmarkSearchMode.init(rawValue:)) {
+            settings.bookmarkSearchMode = mode
+            count += 1
+        }
+        if let flag = s.bookmarkOpensSourceBrowser {
+            settings.bookmarkOpensSourceBrowser = flag
+            count += 1
+        }
+        if let shortcut = s.bookmarkCopyShortcut.flatMap(BookmarkCopyShortcut.init(rawValue:)) {
+            settings.bookmarkCopyShortcut = shortcut
+            count += 1
+        }
+        if let strictness = s.bookmarkStrictness.flatMap(BookmarkStrictness.init(rawValue:)) {
+            settings.bookmarkStrictness = strictness
             count += 1
         }
         if let flag = s.quicklinksEnabled {

@@ -29,6 +29,7 @@ final class PalettePanel: NSPanel, AnimatedPanel {
 
     /// Nil until a field takes focus; a non-activating panel can only scope input to this.
     var fieldEditorContext: NSTextInputContext? { fieldEditor?.inputContext }
+    var hasSelectedFieldText: Bool { (fieldEditor?.selectedRange().length ?? 0) > 0 }
 
     /// SwiftUI's text fields all edit through the window's one shared field editor.
     private var fieldEditor: NSTextView? { firstResponder as? NSTextView }

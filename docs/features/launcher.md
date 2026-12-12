@@ -380,6 +380,13 @@ a `selectedRowID` rather than an entry id. Nothing about a fallback row is learn
 revealed: `activate` routes to `FallbackCoordinator.run` instead of `LauncherCoordinator.launch`, and
 `FallbackActionsMenu` offers only running it and opening the pane.
 
+### Browser bookmarks
+
+Bookmarks use the ordinary launcher ranking with their own match strictness. The index drains the
+same bookmark entries into either root search or Search Browser Bookmarks, depending on
+`bookmarkSearchMode`. Only the command mode enables its global shortcut. The bookmark ID contains
+the browser, profile, and Chromium GUID, so learned ranking and favorites survive bookmark renames.
+
 ### User aliases
 
 `AliasStore` (`Launcher/Service/`) keeps one user-chosen alias per entry, keyed by `preferenceKey`

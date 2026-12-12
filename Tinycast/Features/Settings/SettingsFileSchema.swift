@@ -68,6 +68,12 @@ enum SettingsFileSchema {
         case .builtInCommands: return launcher.commandsBinding(for: key, owner: nil)
         case .customCommandsEnabled: return bind(settings, \.customCommandsEnabled)
         case .customCommandsShowInLauncher: return bind(settings, \.customCommandsShowInLauncher)
+        case .bookmarkBrowsers: return bind(settings, \.bookmarkBrowsers)
+        case .bookmarkSearchMode: return bind(settings, \.bookmarkSearchMode)
+        case .bookmarkOpensSourceBrowser: return bind(settings, \.bookmarkOpensSourceBrowser)
+        case .bookmarkCopyShortcut: return bind(settings, \.bookmarkCopyShortcut)
+        case .bookmarkStrictness: return bind(settings, \.bookmarkStrictness)
+        case .bookmarkCommands: return launcher.commandsBinding(for: key, owner: .bookmarks)
         case .quicklinksEnabled: return bind(settings, \.quicklinksEnabled)
         case .quicklinksShowInLauncher: return bind(settings, \.quicklinksShowInLauncher)
         case .quicklinkOpensNewWindow: return bind(settings, \.quicklinkOpensNewWindow)
@@ -189,6 +195,9 @@ extension HyperKeyPhysicalKey: SettingsFileRawValue {}
 extension HyperKeyQuickPress: SettingsFileRawValue {}
 extension CalcNumberStyle: SettingsFileRawValue {}
 extension SearchSensitivity: SettingsFileRawValue {}
+extension BookmarkSearchMode: SettingsFileRawValue {}
+extension BookmarkCopyShortcut: SettingsFileRawValue {}
+extension BookmarkStrictness: SettingsFileRawValue {}
 extension WindowCycle: SettingsFileRawValue {}
 extension ClipboardDefaultAction: SettingsFileRawValue {}
 extension SnippetDefaultAction: SettingsFileRawValue {}

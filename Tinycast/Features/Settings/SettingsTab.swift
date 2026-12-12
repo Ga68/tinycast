@@ -1,10 +1,12 @@
 enum SettingsTab: CaseIterable, Identifiable {
-    case general, iCloudSync, applications, systemSettings, systemActions, commands, quicklinks,
+    case general, iCloudSync, applications, systemSettings, systemActions, commands, quicklinks, bookmarks,
         appleShortcuts,
         fallbacks, clipboard, snippets, fileSearch, windowManagement, navigation, notes, calendar, emoji,
         dictation, ai, quickActions, extensions, permissions, backup, about
     /// The case, never an index: a selectable `List` flattens section and row IDs together.
     var id: Self { self }
+
+    var artworkName: String? { self == .bookmarks ? BookmarkArtwork.name : nil }
 
     init?(slug: String) {
         guard let tab = Self.allCases.first(where: { $0.slug == slug }) else { return nil }
@@ -21,6 +23,7 @@ enum SettingsTab: CaseIterable, Identifiable {
         case .systemActions: "system-actions"
         case .commands: "commands"
         case .quicklinks: "quicklinks"
+        case .bookmarks: "bookmarks"
         case .appleShortcuts: "apple-shortcuts"
         case .fallbacks: "fallbacks"
         case .clipboard: "clipboard"
@@ -50,6 +53,7 @@ enum SettingsTab: CaseIterable, Identifiable {
         case .systemActions: return String(localized: "System Actions")
         case .commands: return String(localized: "Commands")
         case .quicklinks: return String(localized: "Quicklinks")
+        case .bookmarks: return String(localized: "Bookmarks")
         case .appleShortcuts: return String(localized: "Apple Shortcuts")
         case .fallbacks: return String(localized: "Fallbacks")
         case .ai: return String(localized: "AI")
@@ -79,6 +83,7 @@ enum SettingsTab: CaseIterable, Identifiable {
         case .systemActions: return "bolt.fill"
         case .commands: return "terminal.fill"
         case .quicklinks: return "link"
+        case .bookmarks: return "bookmark"
         case .appleShortcuts: return "square.2.layers.3d.fill"
         case .fallbacks: return "arrow.turn.down.right"
         case .ai: return "sparkles"
@@ -109,7 +114,7 @@ enum SettingsTab: CaseIterable, Identifiable {
         case .extensions: return .green
         case .notes: return .yellow
         case .systemActions, .emoji: return .orange
-        case .calendar: return .red
+        case .calendar, .bookmarks: return .red
         case .appleShortcuts, .dictation: return .pink
         case .ai: return .purple
         case .clipboard, .quickActions: return .indigo
@@ -138,7 +143,7 @@ enum SettingsSection: CaseIterable, Identifiable {
         case .general: return [.general, .iCloudSync, .permissions]
         case .launcher:
             return [
-                .applications, .systemSettings, .systemActions, .commands, .quicklinks,
+                .applications, .systemSettings, .systemActions, .commands, .quicklinks, .bookmarks,
                 .appleShortcuts, .fallbacks
             ]
         case .features:

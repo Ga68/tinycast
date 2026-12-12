@@ -13,6 +13,7 @@ struct AppEntry: Identifiable, Hashable, Sendable {
         case windowLayout
         case windowRoom
         case quicklink
+        case bookmark
         case appleShortcut
         case extensionCommand
         case meeting
@@ -73,6 +74,11 @@ struct AppEntry: Identifiable, Hashable, Sendable {
                 return KindDescriptor(
                     label: "Quicklink", sectionTitle: "Quicklinks",
                     openVerb: "Open Quicklink", canHideFromSearch: false,
+                    canRevealInFinder: false, canDragOut: false, isSymbolIcon: true, rankPriority: 2)
+            case .bookmark:
+                return KindDescriptor(
+                    label: "Bookmark", sectionTitle: "Bookmarks",
+                    openVerb: "Open Bookmark", canHideFromSearch: false,
                     canRevealInFinder: false, canDragOut: false, isSymbolIcon: true, rankPriority: 2)
             case .appleShortcut:
                 // File-backed so every row draws the Shortcuts app's own icon.
@@ -176,7 +182,7 @@ struct AppEntry: Identifiable, Hashable, Sendable {
         case .command, .quickAction, .customCommand, .systemAction, .windowCommand, .windowLayout,
             .windowRoom, .quicklink, .appleShortcut, .snippet:
             return HotKeyAction(entryID: id)
-        case .extensionCommand, .meeting:
+        case .extensionCommand, .meeting, .bookmark:
             return nil
         }
     }
@@ -218,6 +224,8 @@ struct AppEntry: Identifiable, Hashable, Sendable {
         case .windowRoom: return .tile(symbol: Room.sfSymbol, tint: SettingsTab.windowManagement.tint)
         case .quicklink:
             return .tile(symbol: symbolName ?? Quicklink.sfSymbol, tint: SettingsTab.quicklinks.tint)
+        case .bookmark:
+            return BookmarkArtwork.entryIcon ?? .tile(symbol: "bookmark", tint: .red)
         case .snippet: return .tile(symbol: "text.quote", tint: SettingsTab.snippets.tint)
         case .customCommand:
             return .tile(symbol: symbolName ?? CustomCommand.sfSymbol, tint: SettingsTab.commands.tint)
@@ -358,6 +366,7 @@ final class AppIndex {
         let rankingRevision: Int
         let aliasRevision: Int
         let sensitivity: SearchSensitivity
+        let bookmarkSensitivity: SearchSensitivity
     }
 
     private struct ResultsKey: Equatable {
@@ -372,6 +381,7 @@ final class AppIndex {
 
     /// Repeated renders for the same query reuse the ranking instead of re-matching every frame.
     @ObservationIgnored private var matchMemo = Memo<MatchKey, Results>()
+    @ObservationIgnored private var bookmarkMatchMemo = Memo<MatchKey, [AppEntry]>()
     @ObservationIgnored private var resultsMemo = Memo<ResultsKey, Results>()
     private var entriesRevision = 0
 
@@ -395,6 +405,9 @@ final class AppIndex {
     private var windowLayoutEntries: [AppEntry] = []
     private var windowRoomEntries: [AppEntry] = []
     private var quicklinkEntries: [AppEntry] = []
+    private var bookmarkEntries: [AppEntry] = []
+    private var bookmarkRevision = 0
+    private var bookmarksInLauncher = false
     private var appleShortcutEntries: [AppEntry] = []
     private var customQuickActionEntries: [AppEntry] = []
     private var extensionEntries: [AppEntry] = []
@@ -481,6 +494,39 @@ final class AppIndex {
         guard entries != customQuickActionEntries else { return }
         customQuickActionEntries = entries
         publishEntries()
+    }
+
+    func setBookmarks(_ bookmarks: [BrowserBookmark], inLauncher: Bool, showsBrowser: Bool) {
+        let updated = Self.named(
+            bookmarks.map { bookmark in
+                AppEntry(
+                    id: bookmark.id, name: bookmark.name, url: bookmark.url, bundleID: nil, kind: .bookmark,
+                    subtitle: showsBrowser ? bookmark.browser.name : nil,
+                    keywords: bookmark.folders + [bookmark.url.host() ?? ""])
+            }.sorted {
+                let order = $0.name.localizedStandardCompare($1.name)
+                return order == .orderedSame ? $0.id < $1.id : order == .orderedAscending
+            })
+        guard updated != bookmarkEntries || inLauncher != bookmarksInLauncher else { return }
+        bookmarkEntries = updated
+        bookmarkRevision &+= 1
+        bookmarksInLauncher = inLauncher
+        publishEntries()
+    }
+
+    func bookmarkMatches(_ rawQuery: String, limit: Int = 200) -> [AppEntry] {
+        let key = MatchKey(
+            query: rawQuery, limit: limit, entriesRevision: bookmarkRevision,
+            rankingRevision: ranking.revision, aliasRevision: aliases.revision,
+            sensitivity: bookmarkSensitivity, bookmarkSensitivity: bookmarkSensitivity)
+        return bookmarkMatchMemo.value(for: key) {
+            let query = LauncherOrder.Query(rawQuery)
+            let usage = ranking.snapshot()
+            if query.isEmpty { return Array(byUsage(bookmarkEntries, usage: usage).prefix(limit)) }
+            return LauncherOrder.ranked(
+                bookmarkEntries, query: query, sensitivity: key.sensitivity, limit: limit,
+                profile: \.search, signals: { self.signals(for: $0, usage: usage) })
+        }
     }
 
     /// Replaces the quicklink slice; a toggle can't split its entries from their section.
@@ -700,12 +746,12 @@ final class AppIndex {
         // Each slice arrives in its own display order; the slice order is the section order.
         let updated =
             Self.named(meetingEntries) + discoveredEntries
+            + Self.named(extensionEntries + quicklinkEntries)
+            + (bookmarksInLauncher ? bookmarkEntries : [])
             + Self.named(
-                extensionEntries + quicklinkEntries + appleShortcutEntries + snippetEntries
-                    + Self.systemActionEntries + windowLayoutEntries + windowRoomEntries
-                    + windowCommandEntries
-                    + customWindowSizeEntries + customCommandEntries + quickActionEntries
-                    + commandEntries)
+                appleShortcutEntries + snippetEntries + Self.systemActionEntries + windowLayoutEntries
+                    + windowRoomEntries + windowCommandEntries + customWindowSizeEntries
+                    + customCommandEntries + quickActionEntries + commandEntries)
         guard updated != searchEntries else { return }
         searchEntries = updated
         apps = updated.filter(\.isPrimaryInstallation)
@@ -789,18 +835,23 @@ final class AppIndex {
 
     private var sensitivity: SearchSensitivity { settings?.rootSearchSensitivity ?? .default }
 
+    private var bookmarkSensitivity: SearchSensitivity { settings?.bookmarkStrictness.sensitivity ?? .low }
+
     private func matchKey(_ query: String, limit: Int) -> MatchKey {
         MatchKey(
             query: query, limit: limit, entriesRevision: entriesRevision, rankingRevision: ranking.revision,
-            aliasRevision: aliases.revision, sensitivity: sensitivity)
+            aliasRevision: aliases.revision, sensitivity: sensitivity,
+            bookmarkSensitivity: bookmarksInLauncher ? bookmarkSensitivity : sensitivity)
     }
 
     private func rank(_ q: String, limit: Int) -> [AppEntry] {
         Signposts.interval("AppIndex.rank") {
             let usage = ranking.snapshot()
+            let bookmarkSensitivity = bookmarkSensitivity
             return LauncherOrder.ranked(
                 searchEntries, query: LauncherOrder.Query(q), sensitivity: sensitivity, limit: limit,
-                profile: \.search, signals: { self.signals(for: $0, usage: usage) })
+                profile: \.search, signals: { self.signals(for: $0, usage: usage) },
+                sensitivityOverride: { $0.kind == .bookmark ? bookmarkSensitivity : nil })
         }
     }
 
