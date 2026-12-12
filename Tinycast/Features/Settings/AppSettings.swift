@@ -645,7 +645,7 @@ final class AppSettings {
         didSet { defaults.set(bookmarksEnabled, forKey: Key.bookmarksEnabled.rawValue) }
     }
 
-    var hasBookmarkBrowserSelection: Bool { defaults.object(forKey: Key.bookmarkBrowsers.rawValue) != nil }
+    var savedBookmarkBrowsers: [String]? { defaults.stringArray(forKey: Key.bookmarkBrowsers.rawValue) }
 
     var bookmarkBrowsers: [String] {
         didSet { defaults.set(bookmarkBrowsers, forKey: Key.bookmarkBrowsers.rawValue) }

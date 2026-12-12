@@ -83,7 +83,7 @@ struct BookmarksSettingsView: View {
         Binding(
             get: { settings.bookmarksEnabled },
             set: { enabled in
-                if enabled, !settings.hasBookmarkBrowserSelection {
+                if enabled, settings.savedBookmarkBrowsers == nil {
                     let webURL = URL(string: "https://example.com")!
                     let app = NSWorkspace.shared.urlForApplication(toOpen: webURL)
                     let bundleID = app.flatMap(Bundle.init(url:))?.bundleIdentifier?.lowercased()

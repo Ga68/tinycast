@@ -59,7 +59,7 @@ extension SettingsBackup {
             windowKeepsProportions: s.windowKeepsProportions,
             windowLayoutsShowInLauncher: s.windowLayoutsShowInLauncher,
             windowRoomsShowInLauncher: s.windowRoomsShowInLauncher,
-            bookmarkBrowsers: s.hasBookmarkBrowserSelection ? s.bookmarkBrowsers : nil,
+            bookmarkBrowsers: s.savedBookmarkBrowsers,
             bookmarkSearchMode: s.bookmarkSearchMode.rawValue,
             bookmarkOpensSourceBrowser: s.bookmarkOpensSourceBrowser,
             bookmarkCopyShortcut: s.bookmarkCopyShortcut.rawValue,
