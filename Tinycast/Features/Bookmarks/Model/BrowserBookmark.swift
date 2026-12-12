@@ -28,7 +28,7 @@ enum BookmarkSearchMode: String, CaseIterable, Identifiable, Sendable {
     var title: String {
         switch self {
         case .launcher: String(localized: "Main Launcher")
-        case .command: String(localized: "Bookmark Search")
+        case .command: String(localized: "Search Bookmarks")
         }
     }
 }

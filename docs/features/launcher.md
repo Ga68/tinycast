@@ -383,7 +383,7 @@ revealed: `activate` routes to `FallbackCoordinator.run` instead of `LauncherCoo
 ### Browser bookmarks
 
 Bookmarks use the ordinary launcher ranking with their own match strictness. The index drains the
-same bookmark entries into either root search or Search Browser Bookmarks, depending on
+same bookmark entries into either root search or Search Bookmarks, depending on
 `bookmarkSearchMode`. Only the command mode enables its global shortcut. The bookmark ID contains
 the browser, profile, and Chromium GUID, so learned ranking and favorites survive bookmark renames.
 

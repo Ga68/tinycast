@@ -91,7 +91,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         case .pasteSequentially: return "Paste Sequentially"
         case .searchEmoji: return "Search Emoji & Symbols"
         case .searchFiles: return "Search Files"
-        case .searchBrowserBookmarks: return "Search Browser Bookmarks"
+        case .searchBrowserBookmarks: return "Search Bookmarks"
         case .searchMenuItems: return "Search Menu Bar Items"
         case .switchWindows: return "Switch Windows"
         case .switchWindowsBackwards: return "Switch Windows Backwards"

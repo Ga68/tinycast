@@ -381,7 +381,7 @@ enum SettingsSearchCatalog {
         .init(group: .bookmarkBehaviour, "Open Bookmark’s Browser", keywords: ["source", "default"]),
         .init(group: .bookmarkBehaviour, "Copy Link Shortcut", keywords: ["url", "clipboard"]),
         .init(group: .bookmarkBehaviour, "Search Strictness", keywords: ["loose", "balanced", "strict"]),
-        .init(group: .bookmarkCommands, "Search Browser Bookmarks", keywords: ["alias", "shortcut"])
+        .init(group: .bookmarkCommands, "Search Bookmarks", keywords: ["alias", "shortcut"])
     ]
 
     private static let fileSearch: [SettingsSearchEntry] = [

@@ -13,8 +13,8 @@ blocks a browser’s bookmark file, the Bookmarks pane identifies the browser an
 
 - **Main Launcher** includes individual bookmarks with apps and commands. Type a title, website
   domain, or folder name and press Return to open the selected bookmark.
-- **Bookmark Search** opens a dedicated list. Use the **Search Browser Bookmarks** command, assign
-  it an alias, or give it a global shortcut. Your alias and shortcut are saved across mode changes.
+- **Search Bookmarks** opens a dedicated list. Run it as a command, assign it an alias, or give it a
+  global shortcut. Your alias and shortcut are saved across mode changes.
 
 Choose **Open Bookmark’s Browser** to open links in their source browser and see its name beside
 the bookmark. Otherwise links use the macOS default browser. **Copy Link Shortcut** chooses between
